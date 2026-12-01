@@ -1,7 +1,7 @@
 import{readFileSync as a,readdirSync as b,writeFileSync as c,mkdirSync as d}from'node:fs';
 const{MAKEFUN_INPUT_DIR:I='/input',MAKEFUN_OUTPUT_DIR:O='/output'}=process.env;
 const[V,W,X,Y,Z,T,S]='#VALUE! #DIV/0! #REF! #NAME? #N/A #NUM! #CIRC!'.split(' ').map(c=>({e:c}));
-const j=v=>v&&typeof v=='object'&&typeof v.e=='string';
+const j=v=>v&&typeof v.e=='string';
 const f=x=>isFinite(x)?x:T;
 const NR=/^ *([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?) *(%?) *$/;
 const tn=v=>{if(typeof v!='string')return typeof v=='number'?v:v==null?0:j(v)?v:+v;const m=NR.exec(v);return m?+m[1]/(m[2]?100:1):V;};
@@ -86,5 +86,5 @@ const p=Math.pow(x,y);
 return p!=p?T:f(p);}
 }};
 d(O+'/'+id,{recursive:!0});
-c(O+'/'+id+'/values.txt',vs.filter(x=>x.f).map(x=>{const v=cv(x.c,x.r);return x.ref+'\t'+(j(v)?v.e:typeof v=='boolean'?v?'TRUE':'FALSE':typeof v=='string'?'"'+v+'"':v||0)+'\n';}).join(''));
+c(O+'/'+id+'/values.txt',vs.filter(x=>x.f).map(x=>{const v=cv(x.c,x.r);return x.ref+'\t'+(j(v)?v.e:typeof v=='boolean'?v?'TRUE':'FALSE':typeof v=='string'?JSON.stringify(v):v||0)+'\n';}).join(''));
 }
